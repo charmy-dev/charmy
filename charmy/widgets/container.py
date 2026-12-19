@@ -57,7 +57,8 @@ class Container(reactive_caching.CachedClass):
         self._linear_layout_dist: dict[widget.Widget, int] = {}
 
         self.background: texture.Texture | texture.TextureLike
-        # TODO: Change this⬆️ to let it only be specified with profiles, in specific widgets
+        # TODO: Change this⬆️ to let it only possible to be specified with profiles, in specific
+        #       container widgets
         self.managed_layout_type: type[layout_profiles.ManagedLayout] = managed_layout_type
         self.flex_direction: typing.Literal[0, 1] = flex_direction
 
