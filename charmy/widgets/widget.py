@@ -377,7 +377,7 @@ class Widget(CharmyObject, EventHandling, reactive_caching.CachedClass):
     def pos(self) -> styles.shape.Point:
         """Position of the widget."""
         match self.layout_profile:
-            case layout_profiles.PlaceLayout() | layout_profiles.ManagedLayout():
+            case layout_profiles.LayoutProfile():
                 return self.layout_profile.pos
             case _:
                 return (0, 0)

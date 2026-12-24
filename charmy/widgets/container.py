@@ -62,7 +62,7 @@ class Container(reactive_caching.CachedClass):
         self.managed_layout_type: type[layout_profiles.ManagedLayout] = managed_layout_type
         self.flex_direction: typing.Literal[0, 1] = flex_direction
 
-    @property
+    @reactive_caching.cached_property(["children", "background"])
     def layers(self) -> \
         tuple[texture.Texture | texture.TextureLike, list[widget.Widget], list[widget.Widget]]:
         place_list = []
