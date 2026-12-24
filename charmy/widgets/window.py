@@ -206,6 +206,8 @@ class WindowEntity(_CharmyObject, _EventHandling):
         """Find all components that need to be redrawn in current frame."""
         result: _typing.List[_graphics.DrawnObject] = []
         for drawn_obj in self._drawing_list:
+            if drawn_obj in self._components_belong_to:
+                _misc_globals.profile_query_widget = self._components_belong_to[drawn_obj]
             boundary = drawn_obj.boundary
             for region in self._redraw_regions:
                 # Check overlap on both axes (x AND y) to determine intersection

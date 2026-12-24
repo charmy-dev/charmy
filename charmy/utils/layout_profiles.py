@@ -99,11 +99,15 @@ class LinearLayout(ManagedLayout):
     @property
     def pos(self) -> _shape.Point:
         """Calculated pos for the widget by the linear layout."""
+        if self.subject not in self._widget_boundaries:
+            self.subject.parent.update_layout()
         return self._widget_boundaries[self.subject][0]
 
     @property
     def size(self) -> _shape.Size:
         """Calculated size for the widget by the linear layout."""
+        if self.subject not in self._widget_boundaries:
+            self.subject.parent.update_layout()
         return self._widget_boundaries[self.subject][1]
 
     def update(self):

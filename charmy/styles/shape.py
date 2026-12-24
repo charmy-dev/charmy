@@ -832,7 +832,7 @@ class RoundRect(SingleShape):
         """Init parent class."""
         super().__init__()
 
-    @_reactive_caching.cached_property(["position", "size", "radius"])
+    @property
     def lines(self) -> list[LinePath]:
         pos = _var.unpack_var(self.pos, (0, 0))
         size = _var.unpack_var(self.size, (0, 0))
@@ -879,7 +879,7 @@ class RoundRect(SingleShape):
                 )
             ]
 
-    @_reactive_caching.cached_property(["pos", "size"])
+    @property
     def boundary(self) -> RectRange:
         """Bounding box of the Rounded rect."""
         pos = _var.unpack_var(self.pos, (0, 0))

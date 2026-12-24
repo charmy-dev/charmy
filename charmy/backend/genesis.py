@@ -205,12 +205,17 @@ class WindowBase(template.WindowBase):
         match event.type:
             case sdl2.SDL_WINDOWEVENT:
                 match event.window.event:
-                    case sdl2.SDL_WINDOWEVENT_RESIZED:
+                    case sdl2.SDL_WINDOWEVENT_RESIZED | sdl2.SDL_WINDOWEVENT_SIZE_CHANGED:
+                        old_size = self.charmy_window.size
+                        new_size = (event.window.data1, event.window.data2)
+                        self.set_size(new_size, _passive=True)
+                        if new_size == old_size:
+                            return
+                        self.charmy_window.size = new_size
                         self.charmy_window.trigger(cme.WidgetConfigure(
                             self.charmy_window, 
-                            "size", self.size
+                            "size", old_size
                             ))
-                        self.size = (event.window.data1, event.window.data2)
                     case sdl2.SDL_WINDOWEVENT_MOVED:
                         self.charmy_window.trigger(cme.WidgetConfigure(
                             self.charmy_window, 
@@ -328,13 +333,6 @@ class WindowBase(template.WindowBase):
 
         # Handle events
         for event in sdl2.ext.get_events():
-            match event.type:
-                case sdl2.SDL_WINDOWEVENT:
-                    if event.window.event == sdl2.SDL_WINDOWEVENT_RESIZED:
-                        w = ctypes.c_int()
-                        h = ctypes.c_int()
-                        sdl2.SDL_GetWindowSize(self.window, w, h)
-                        self.set_size((w.value, h.value), _passive = True)
             self.sdl2_handle_event(event)
         return self
 
